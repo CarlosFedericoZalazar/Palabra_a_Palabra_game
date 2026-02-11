@@ -44,11 +44,19 @@ recognition.onresult = (event) => {
     clearInterval(intervalo);
     escuchando = false;
     const palabra = event.results[0][0].transcript;
-    document.getElementById("texto").innerText = palabra;
+    const processedWord = processWord(palabra);
+    document.getElementById("texto").innerText = processedWord.toUpperCase();
 };
 
 recognition.onend = () => {
     clearInterval(intervalo);
     escuchando = false;   // 👈 por si se corta sin resultado
 };
-
+/**
+ * @param {string} word
+ */
+function processWord(word){
+    const arrayWord = word.split(" ");
+    console.log(arrayWord);
+    return arrayWord.length > 1 ? arrayWord[arrayWord.length -1] : arrayWord[0];
+}

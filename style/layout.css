@@ -1,0 +1,51 @@
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+/* header arriba */
+header {
+    text-align: center;
+    padding: 20px;
+}
+
+/* centro de la pantalla */
+#center-button {
+    justify-self: center;
+    align-self: center;                 /* ocupa todo el espacio disponible */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* texto abajo */
+#texto {
+    font-size: 30px;
+    text-align: center;
+    padding-bottom: 30px;
+}
+
+#center-button{
+    margin: 10px;
+}
+
+@media (max-width: 480px) {
+    #center-button {
+        padding-top: 20px;
+    }
+
+    #texto{
+        font-size: 30px;
+        width: 400px;
+    }
+}
